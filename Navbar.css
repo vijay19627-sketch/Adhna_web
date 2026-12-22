@@ -1,0 +1,143 @@
+.adhna-navbar {
+  position: sticky;
+  z-index: 100;
+  top: 0;
+  width: 100%;
+  color: #10233f;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid rgba(16, 35, 63, 0.08);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.adhna-navbar__inner {
+  width: min(100% - 64px, 1280px);
+  min-height: 84px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+.adhna-navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.adhna-navbar__brand img {
+  display: block;
+  width: auto;
+  max-width: 178px;
+  height: auto;
+  max-height: 54px;
+  object-fit: contain;
+}
+
+.adhna-navbar__navigation,
+.adhna-navbar__links {
+  display: flex;
+  align-items: center;
+}
+
+.adhna-navbar__navigation { gap: clamp(26px, 4vw, 58px); }
+.adhna-navbar__links { gap: clamp(22px, 3vw, 42px); margin: 0; padding: 0; list-style: none; }
+
+.adhna-navbar__links a {
+  position: relative;
+  display: inline-block;
+  padding: 12px 0;
+  color: #30435e;
+  font-size: 0.91rem;
+  font-weight: 550;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.adhna-navbar__links a::after {
+  position: absolute;
+  right: 0;
+  bottom: 5px;
+  left: 0;
+  height: 2px;
+  content: '';
+  background: #3284e8;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.adhna-navbar__links a:hover,
+.adhna-navbar__links a:focus-visible { color: #1767c5; }
+.adhna-navbar__links a:hover::after,
+.adhna-navbar__links a:focus-visible::after { transform: scaleX(1); }
+
+.adhna-navbar__cta {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 19px;
+  color: #fff;
+  background: #102d55;
+  border: 1px solid #102d55;
+  border-radius: 5px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.adhna-navbar__cta span { color: #8fc5ff; font-size: 1rem; transition: transform 180ms ease; }
+.adhna-navbar__cta:hover { background: #1767c5; border-color: #1767c5; transform: translateY(-1px); }
+.adhna-navbar__cta:hover span { transform: translate(2px, -2px); }
+.adhna-navbar__toggle { display: none; }
+
+@media (max-width: 760px) {
+  .adhna-navbar__inner { width: min(100% - 40px, 1280px); min-height: 72px; }
+  .adhna-navbar__brand img { max-width: 150px; max-height: 46px; }
+  .adhna-navbar__toggle {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0;
+    color: inherit;
+    background: transparent;
+    border: 1px solid rgba(16, 35, 63, 0.14);
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .adhna-navbar__toggle span { width: 18px; height: 2px; background: #10233f; transition: transform 180ms ease, opacity 180ms ease; }
+  .adhna-navbar__toggle.is-open span:first-child { transform: translateY(7px) rotate(45deg); }
+  .adhna-navbar__toggle.is-open span:nth-child(2) { opacity: 0; }
+  .adhna-navbar__toggle.is-open span:last-child { transform: translateY(-7px) rotate(-45deg); }
+  .adhna-navbar__navigation {
+    position: absolute;
+    top: calc(100% + 1px);
+    right: 0;
+    left: 0;
+    display: none;
+    align-items: stretch;
+    gap: 14px;
+    padding: 16px 20px 22px;
+    background: #fff;
+    border-bottom: 1px solid rgba(16, 35, 63, 0.1);
+    box-shadow: 0 18px 28px rgba(16, 35, 63, 0.08);
+  }
+  .adhna-navbar__navigation.is-open { display: flex; flex-direction: column; }
+  .adhna-navbar__links { display: flex; align-items: stretch; flex-direction: column; gap: 0; }
+  .adhna-navbar__links li + li { border-top: 1px solid #edf1f6; }
+  .adhna-navbar__links a { display: block; padding: 13px 2px; }
+  .adhna-navbar__links a::after { bottom: 7px; right: auto; width: 42px; }
+  .adhna-navbar__cta { align-self: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adhna-navbar *, .adhna-navbar *::before, .adhna-navbar *::after { transition-duration: 0.01ms !important; }
+}

@@ -1,7 +1,19 @@
 :root {
+  --page-max: 1240px;
+  --page-gutter: clamp(20px, 4vw, 40px);
+  --section-space: clamp(64px, 8vw, 112px);
+  --deep-navy: #263B80;
+  --steel-blue: #263B80;
+  --muted-teal: #F28C18;
+  --soft-mint: #F5F6FA;
+  --soft-mist: #F5F6FA;
+  --burgundy: #263B80;
+  --rose: #F28C18;
+  --blush: var(--soft-mint);
+  --cream: #FFFFFF;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #19151e;
-  background: #fff;
+  color: var(--burgundy);
+  background: var(--cream);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -17,9 +29,9 @@ html { min-width: 320px; }
 body { min-width: 320px; min-height: 100vh; margin: 0; }
 button, input, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
-a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #8238d5; outline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
 #root { width: 100%; min-height: 100vh; }
-::selection { color: #fff; background: #8238d5; }
+::selection { color: var(--cream); background: var(--rose); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }

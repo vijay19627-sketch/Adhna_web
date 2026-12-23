@@ -21,8 +21,7 @@ export default function Navbar() {
     <header className="site-nav">
       <div className="site-nav__inner">
         <a className="site-nav__brand" href="#home" aria-label="ADHNA home" onClick={closeMenu}>
-          <img src="/adhna-logo.webp" alt="" />
-          <span>ADHNA<small>GROUP PVT LTD</small></span>
+          <img src="/adhna-logo.png" alt="" />
         </a>
 
         <button

@@ -11,7 +11,7 @@ export default function LogoIntro() {
       return undefined;
     }
 
-    const timeoutId = window.setTimeout(() => setVisible(false), 1750);
+    const timeoutId = window.setTimeout(() => setVisible(false), 1150);
     return () => window.clearTimeout(timeoutId);
   }, []);
 
@@ -19,15 +19,7 @@ export default function LogoIntro() {
 
   return (
     <div className="logo-intro" role="status" aria-label="ADHNA GROUP PVT LTD">
-      <div className="logo-intro__lockup">
-        <img
-          className="logo-intro__symbol"
-          src="/adhna-logo.webp"
-          alt="Adhna logo"
-        />
-        <span className="logo-intro__name">ADHNA</span>
-        <span className="logo-intro__subtitle">GROUP PVT LTD</span>
-      </div>
+      <img className="logo-intro__symbol" src="/adhna-symbol.png" alt="ADHNA logo symbol" />
     </div>
   );
 }

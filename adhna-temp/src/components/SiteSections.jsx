@@ -98,10 +98,8 @@ function Footer() {
     <div className="site-footer__inner">
       <section className="site-footer__company" aria-label="ADHNA GROUP PVT LTD">
         <a className="site-footer__brand" href="#home" aria-label="ADHNA GROUP PVT LTD home">
-          <img src="/adhna-logo.webp" alt="" />
-          <span>ADHNA <b>GROUP</b><small>PVT LTD</small></span>
+          <img src="/adhna-logo.png" alt="" />
         </a>
-        <p className="site-footer__tagline">Engineering Innovation. Empowering Futures.</p>
         <p className="site-footer__description">Aerospace and drone technology, agriculture technology, robotics, IT solutions, HR solutions and innovation programs from Tamil Nadu, India.</p>
       </section>
 

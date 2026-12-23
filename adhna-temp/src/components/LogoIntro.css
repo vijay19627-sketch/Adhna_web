@@ -6,17 +6,25 @@
   place-items: center;
   pointer-events: none;
   background: #fff;
-  animation: logo-intro-leave 480ms 1.22s cubic-bezier(.4, 0, .2, 1) both;
+  animation: logo-intro-leave 360ms 790ms cubic-bezier(.4, 0, .2, 1) both;
 }
 
-.logo-intro__lockup { display: flex; align-items: center; flex-direction: column; }
-.logo-intro__symbol { width: clamp(76px, 11vw, 122px); height: clamp(76px, 11vw, 122px); object-fit: contain; animation: logo-intro-mark 640ms cubic-bezier(.2,.7,.25,1) both; }
-.logo-intro__name { margin-top: 18px; color: #17131c; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 760; letter-spacing: .19em; opacity: 0; animation: logo-intro-wordmark 420ms .48s ease-out forwards; }
-.logo-intro__subtitle { margin-top: 4px; color: #706a76; font-size: .62rem; font-weight: 600; letter-spacing: .22em; opacity: 0; animation: logo-intro-wordmark 380ms .68s ease-out forwards; }
+.logo-intro__symbol {
+  display: block;
+  width: clamp(64px, 10vw, 92px);
+  height: auto;
+  object-fit: contain;
+  animation: logo-intro-enter 680ms cubic-bezier(.2, .7, .25, 1) both;
+}
 
-@keyframes logo-intro-mark { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: scale(1); } }
-@keyframes logo-intro-wordmark { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes logo-intro-leave { to { visibility: hidden; opacity: 0; } }
+@keyframes logo-intro-enter {
+  from { opacity: 0; transform: translateY(10px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes logo-intro-leave {
+  to { visibility: hidden; opacity: 0; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .logo-intro { display: none; animation: none; }

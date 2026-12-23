@@ -30,8 +30,6 @@
   text-decoration: none;
 }
 .site-nav__brand img { display: block; width: 39px; height: 39px; object-fit: contain; }
-.site-nav__brand > span { display: flex; flex-direction: column; gap: 1px; }
-.site-nav__brand small { color: #d1ebe2; font-size: .48rem; font-weight: 600; letter-spacing: .12em; }
 
 .site-nav__menu, .site-nav__links { display: flex; align-items: center; }
 .site-nav__menu { gap: clamp(12px, 1.9vw, 29px); }
@@ -40,18 +38,18 @@
 .site-nav__links a::after { position: absolute; right: 0; bottom: 4px; left: 0; height: 1.5px; background: var(--rose); content: ''; transform: scaleX(0); transform-origin: left; transition: transform 180ms ease; }
 .site-nav__links a:hover, .site-nav__links a:focus-visible { color: #d1ebe2; }
 .site-nav__links a:hover::after, .site-nav__links a:focus-visible::after { transform: scaleX(1); }
-.site-nav__cta { display: inline-flex; min-height: 45px; align-items: center; justify-content: center; padding: 0 21px; color: #ffffff; background: #8238d5; border-radius: 24px; font-size: .88rem; font-weight: 600; white-space: nowrap; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.18); transition: background 180ms ease, color 180ms ease, transform 180ms ease; }
-.site-nav__cta:hover { color: #ffffff; background: #6f26c3; transform: translateY(-1px); }
+.site-nav__cta { display: inline-flex; min-height: 45px; align-items: center; justify-content: center; padding: 0 21px; color: #ffffff; background: #263B80; border-radius: 24px; font-size: .88rem; font-weight: 600; white-space: nowrap; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.18); transition: background 180ms ease, color 180ms ease, transform 180ms ease; }
+.site-nav__cta:hover { color: #ffffff; background: #F28C18; transform: translateY(-1px); }
 .site-nav__toggle { display: none; }
 
 @media (max-width: 850px) {
   .site-nav__inner { width: min(calc(100% - 2 * var(--page-gutter)), var(--page-max)); min-height: 72px; }
-  .site-nav__toggle { display: flex; width: 44px; height: 44px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0; background: #21182b; border: 1px solid #8238d5; border-radius: 5px; cursor: pointer; }
+  .site-nav__toggle { display: flex; width: 44px; height: 44px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0; background: #263B80; border: 1px solid #263B80; border-radius: 5px; cursor: pointer; }
   .site-nav__toggle span { width: 18px; height: 2px; background: #ffffff; transition: transform 180ms ease, opacity 180ms ease; }
   .site-nav__toggle.is-open span:first-child { transform: translateY(7px) rotate(45deg); }
   .site-nav__toggle.is-open span:nth-child(2) { opacity: 0; }
   .site-nav__toggle.is-open span:last-child { transform: translateY(-7px) rotate(-45deg); }
-  .site-nav__menu { position: absolute; top: 100%; right: 0; left: 0; display: none; align-items: stretch; flex-direction: column; gap: 12px; padding: 12px 20px 22px; background: #17131c; border-bottom: 1px solid #8238d5; box-shadow: 0 18px 30px rgba(30, 20, 40, .2); }
+  .site-nav__menu { position: absolute; top: 100%; right: 0; left: 0; display: none; align-items: stretch; flex-direction: column; gap: 12px; padding: 12px 20px 22px; background: #171717; border-bottom: 1px solid #263B80; box-shadow: 0 18px 30px rgba(30, 20, 40, .2); }
   .site-nav__menu.is-open { display: flex; }
   .site-nav__links { align-items: stretch; flex-direction: column; gap: 0; }
   .site-nav__links li + li { border-top: 1px solid rgba(255,255,255,.12); }
@@ -73,3 +71,16 @@
 @media (prefers-reduced-motion: reduce) {
   .site-nav *, .site-nav *::before, .site-nav *::after { transition-duration: .01ms !important; }
 }
+.site-nav { background: rgba(38, 59, 128, .97); border-bottom-color: rgba(255,255,255,.16); }
+.site-nav__brand { gap: 0; }
+.site-nav__brand img { width: clamp(150px, 17vw, 205px); height: auto; max-height: 62px; object-fit: contain; }
+.site-nav__links a:hover, .site-nav__links a:focus-visible { color: #F28C18; }
+.site-nav__links a::after { background: #F28C18; }
+.site-nav__cta { background: #F28C18; }
+.site-nav__cta:hover { background: #d9780d; }
+.site-nav__toggle { background: #263B80; border-color: #F28C18; }
+@media (max-width: 850px) {
+ .site-nav__brand img { width: clamp(140px, 42vw, 190px); max-height: 54px; }
+ .site-nav__menu { background: #263B80; border-bottom-color: #F28C18; }
+}
+@media (min-width: 851px) and (max-width: 1150px) { .site-nav__brand img { width: 155px; height: auto; max-height: 50px; } }

@@ -14,13 +14,16 @@ export default function CorporateHome() {
     <main className="corporate-home">
       <section className="company-hero" aria-labelledby="company-hero-title">
         <img className="company-hero__image" src="/assets/adhna-team-collaboration.jpg" alt="Colleagues sharing ideas around a table" fetchPriority="high" />
+        <video className="company-hero__video" autoPlay loop muted playsInline preload="metadata" poster="/assets/adhna-team-collaboration.jpg" aria-hidden="true">
+          <source src="https://videos.pexels.com/video-files/5726134/5726134-hd_1920_1080_30fps.mp4" type="video/mp4" />
+        </video>
         <div className="company-hero__shade" />
         <div className="company-hero__content">
           <p className="company-eyebrow"><span /> ADHNA GROUP PVT LTD</p>
-          <h1 id="company-hero-title">Innovating Today.<br /><em>Building Tomorrow.</em></h1>
+          <h1 id="company-hero-title">Progress,<br /><em>with purpose.</em></h1>
           <p className="company-hero__lead">Building a future where technology, engineering and human creativity come together to create meaningful progress.</p>
           <div className="company-hero__actions">
-            <a className="company-button company-button--light" href="#philosophy">Explore Our Story <span aria-hidden="true">↘</span></a>
+            <a className="company-button company-button--light" href="#philosophy">Explore Our Story <span aria-hidden="true">↓</span></a>
             <a className="company-button company-button--outline" href="/contact">Contact Us <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -35,13 +38,13 @@ export default function CorporateHome() {
           <p>By listening, learning and working with care, we aim to create opportunities that can serve people today and open new paths for generations to come.</p>
         </div>
         <figure className="company-philosophy__visual">
-          <img src="/assets/adhna-purpose-team.jpg" alt="A team working together in a bright shared space" loading="lazy" decoding="async" />
+          <img src="/assets/home-philosophy-team.jpg" alt="A team working together in a bright shared space" loading="lazy" decoding="async" />
           <figcaption><span>01</span> Purpose gives possibility direction.</figcaption>
         </figure>
       </section>
 
       <section className="company-vision" aria-labelledby="vision-title">
-        <img className="company-vision__image" src="/assets/adhna-future-city.jpg" alt="Modern city buildings looking upward into the open sky" loading="lazy" decoding="async" />
+        <img className="company-vision__image" src="/assets/home-vision-infrastructure.jpg" alt="Modern city buildings looking upward into the open sky" loading="lazy" decoding="async" />
         <div className="company-vision__shade" />
         <div className="company-vision__content">
           <p className="company-eyebrow"><span /> A vision for tomorrow</p>
@@ -70,7 +73,7 @@ export default function CorporateHome() {
 
       <section className="company-commitment" aria-labelledby="commitment-title">
         <figure className="company-commitment__visual">
-          <img src="/assets/adhna-collaboration-session.jpg" alt="Colleagues listening and contributing during a working session" loading="lazy" decoding="async" />
+          <img src="/assets/home-commitment-engineering.jpg" alt="Colleagues listening and contributing during a working session" loading="lazy" decoding="async" />
           <figcaption>Better outcomes begin with people working together.</figcaption>
         </figure>
         <div className="company-commitment__copy">
@@ -86,7 +89,7 @@ export default function CorporateHome() {
         <p className="company-eyebrow"><span /> The next chapter is shared</p>
         <h2 id="company-close-title">The Future Is Built Together.</h2>
         <p>Every meaningful journey begins with an idea. At ADHNA, we believe in turning possibilities into progress.</p>
-        <a className="company-button company-button--orange" href="/contact">Contact Us <span aria-hidden="true">↗</span></a>
+        <a className="company-button company-button--blue" href="/contact">Contact Us <span aria-hidden="true">↗</span></a>
       </section>
     </main>
   );

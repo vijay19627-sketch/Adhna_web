@@ -1,5 +1,5 @@
 
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Navbar from "./components/Navbar";
 import CorporateHome from "./components/CorporateHome";
 import SiteChrome from "./components/SiteChrome";
@@ -17,17 +17,45 @@ const pageRoutes = {
 };
 
 function App() {
-  const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  const [currentLocation, setCurrentLocation] = useState(() => ({
+    href: `${window.location.pathname}${window.location.search}${window.location.hash}`,
+    key: 0,
+  }));
+  const currentPath = currentLocation.href.split(/[?#]/, 1)[0].replace(/\/+$/, '') || '/';
   const isHome = currentPath === '/' || currentPath === '/index.html' || !pageRoutes[currentPath];
 
+  const navigate = useCallback((href) => {
+    const nextUrl = new URL(href, window.location.href);
+    if (nextUrl.origin !== window.location.origin) return;
+
+    const nextHref = `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`;
+    if (nextHref !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+      window.history.pushState({}, '', nextHref);
+    }
+    setCurrentLocation((previous) => ({ href: nextHref, key: previous.key + 1 }));
+  }, []);
+
   useEffect(() => {
-    if (!window.location.hash) return undefined;
-    const targetId = decodeURIComponent(window.location.hash.slice(1));
+    const handlePopState = () => setCurrentLocation((previous) => ({
+      href: `${window.location.pathname}${window.location.search}${window.location.hash}`,
+      key: previous.key + 1,
+    }));
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    const hash = new URL(currentLocation.href, window.location.origin).hash;
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return undefined;
+    }
+    const targetId = decodeURIComponent(hash.slice(1));
     const frameId = window.requestAnimationFrame(() => {
       document.getElementById(targetId)?.scrollIntoView({ block: 'start' });
     });
     return () => window.cancelAnimationFrame(frameId);
-  }, [currentPath]);
+  }, [currentLocation]);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return undefined;
@@ -54,11 +82,11 @@ function App() {
 
     revealElements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
-  }, []);
+  }, [currentLocation]);
 
   return (
     <>
-      <Navbar />
+      <Navbar onNavigate={navigate} />
       {isHome ? <CorporateHome /> : <SiteSections page={pageRoutes[currentPath]} />}
       {isHome && <SiteChrome />}
       <LogoIntro />

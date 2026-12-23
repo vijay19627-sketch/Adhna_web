@@ -365,3 +365,34 @@
 .site-footer__link-columns a:hover, .site-footer__contact > a:hover { color: #F28C18; }
 .site-footer__bottom { border-top-color: rgba(255,255,255,.24); }
 @media (max-width: 600px) { .site-footer__brand img { width: min(190px, 58vw); max-height: 64px; } }
+/* Keep footer copy readable on the navy footer background. */
+.site-footer .site-footer__company,
+.site-footer .site-footer__brand,
+.site-footer .site-footer__description,
+.site-footer .site-footer__explore h2,
+.site-footer .site-footer__link-columns a,
+.site-footer .site-footer__contact h2,
+.site-footer .site-footer__contact > a,
+.site-footer .site-footer__contact > p,
+.site-footer .site-footer__contact b,
+.site-footer .site-footer__bottom p { color: #FFFFFF; }
+.site-footer .site-footer__explore h2,
+.site-footer .site-footer__contact h2,
+.site-footer .site-footer__contact svg { color: #F28C18; }
+.site-footer .site-footer__link-columns a:hover,
+.site-footer .site-footer__contact > a:hover { color: #F28C18; }
+
+main[data-page="about"] > section:not(.about),
+main[data-page="what-we-do"] > section:not(.solutions),
+main[data-page="our-solutions"] > section:not(.domains),
+main[data-page="learning"] > section:not(.community),
+main[data-page="projects"] > section:not(.projects),
+main[data-page="careers"] > section:not(.careers),
+main[data-page="contact"] > section:not(.contact) { display: none; }
+main[data-page="about"] > .about,
+main[data-page="what-we-do"] > .solutions,
+main[data-page="our-solutions"] > .domains,
+main[data-page="learning"] > .community,
+main[data-page="projects"] > .projects,
+main[data-page="careers"] > .careers,
+main[data-page="contact"] > .contact { min-height: calc(100svh - 82px); scroll-margin-top: 82px; }

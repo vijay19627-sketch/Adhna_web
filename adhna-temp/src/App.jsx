@@ -1,11 +1,34 @@
 
 import { useEffect } from 'react';
 import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
+import CorporateHome from "./components/CorporateHome";
+import SiteChrome from "./components/SiteChrome";
 import SiteSections from "./components/SiteSections";
 import LogoIntro from "./components/LogoIntro";
 
+const pageRoutes = {
+  '/who-we-are': 'about',
+  '/what-we-do': 'what-we-do',
+  '/our-solutions': 'our-solutions',
+  '/learning': 'learning',
+  '/projects': 'projects',
+  '/careers': 'careers',
+  '/contact': 'contact',
+};
+
 function App() {
+  const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  const isHome = currentPath === '/' || currentPath === '/index.html' || !pageRoutes[currentPath];
+
+  useEffect(() => {
+    if (!window.location.hash) return undefined;
+    const targetId = decodeURIComponent(window.location.hash.slice(1));
+    const frameId = window.requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView({ block: 'start' });
+    });
+    return () => window.cancelAnimationFrame(frameId);
+  }, [currentPath]);
+
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return undefined;
 
@@ -36,8 +59,8 @@ function App() {
   return (
     <>
       <Navbar />
-      <Hero />
-      <SiteSections />
+      {isHome ? <CorporateHome /> : <SiteSections page={pageRoutes[currentPath]} />}
+      {isHome && <SiteChrome />}
       <LogoIntro />
     </>
   );

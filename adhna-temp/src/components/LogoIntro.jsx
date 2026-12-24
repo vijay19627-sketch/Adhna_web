@@ -2,14 +2,11 @@ import { useEffect, useState } from 'react';
 import './LogoIntro.css';
 
 export default function LogoIntro() {
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) {
-      setVisible(false);
-      return undefined;
-    }
+    if (reduceMotion) return undefined;
 
     const timeoutId = window.setTimeout(() => setVisible(false), 1750);
     return () => window.clearTimeout(timeoutId);

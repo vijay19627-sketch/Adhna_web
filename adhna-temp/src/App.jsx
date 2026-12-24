@@ -47,7 +47,8 @@ function App() {
   useEffect(() => {
     const hash = new URL(currentLocation.href, window.location.origin).hash;
     if (!hash) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
       return undefined;
     }
     const targetId = decodeURIComponent(hash.slice(1));

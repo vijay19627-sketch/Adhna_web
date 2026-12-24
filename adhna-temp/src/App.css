@@ -1,38 +1,37 @@
-
-#root {
-  width: 100%;
-  min-height: 100vh;
-  margin: 0;
-  padding: 0;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  overflow-x: hidden;
-}
+#root { width: 100%; min-height: 100vh; margin: 0; padding: 0; }
 
 [data-reveal] {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 560ms ease var(--reveal-delay, 0ms),
-    transform 560ms cubic-bezier(.2, .65, .25, 1) var(--reveal-delay, 0ms);
+  transform: translateY(22px);
+  transition: opacity 720ms cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms),
+    transform 720ms cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms);
 }
-
-[data-revealed] {
-  opacity: 1;
-  transform: translateY(0);
+[data-revealed] { opacity: 1; transform: translateY(0); }
+[data-reveal] .company-philosophy__visual img,
+[data-reveal] .company-commitment__visual img,
+[data-reveal] .about__photo,
+[data-reveal] .domain-card__image,
+[data-reveal] .community-card__image,
+[data-reveal] .project-card__art > img {
+  clip-path: inset(0 0 10% 0);
+  transform: scale(1.035);
+  transition: clip-path 850ms cubic-bezier(.2,.7,.2,1),transform 1100ms cubic-bezier(.2,.7,.2,1);
 }
-
+[data-revealed] .company-philosophy__visual img,
+[data-revealed] .company-commitment__visual img,
+[data-revealed] .about__photo,
+[data-revealed] .domain-card__image,
+[data-revealed] .community-card__image,
+[data-revealed] .project-card__art > img {
+  clip-path: inset(0);
+  transform: scale(1);
+}
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  [data-reveal] .company-philosophy__visual img,
+  [data-reveal] .company-commitment__visual img,
+  [data-reveal] .about__photo,
+  [data-reveal] .domain-card__image,
+  [data-reveal] .community-card__image,
+  [data-reveal] .project-card__art > img { clip-path: none; transform: none; transition: none; }
 }

@@ -1,6 +1,6 @@
 import './Hero.css';
 
-const heroImage = 'https://images.unsplash.com/photo-1782088515741-c5209015d076?auto=format&fit=crop&w=1400&q=85';
+const heroImage = '/assets/innovation-lab-01.jpg';
 
 export default function Hero() {
   return (

@@ -61,12 +61,12 @@ function App() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return undefined;
 
     const revealElements = document.querySelectorAll(
-      'main > section, .solution-card, .about__visual, .about__copy, .domain-card, .community-card, .project-card, .careers__inner, .contact-form, .site-footer__inner'
+      'main > section, .solution-card, .about__visual, .about__copy, .domain-card, .community-card, .project-card, .careers__inner, .contact-form, .site-footer__inner, .company-value, .company-faq__item, .company-philosophy__copy, .company-vision__content, .company-values__intro, .company-commitment__copy, .company-faq__intro, .company-close > *'
     );
 
     revealElements.forEach((element, index) => {
       element.setAttribute('data-reveal', '');
-      if (element.matches('.solution-card, .domain-card, .community-card, .project-card')) {
+      if (element.matches('.solution-card, .domain-card, .community-card, .project-card, .company-value, .company-faq__item, .company-philosophy__copy, .company-vision__content, .company-values__intro, .company-commitment__copy, .company-faq__intro, .company-close > *')) {
         element.style.setProperty('--reveal-delay', `${(index % 3) * 60}ms`);
       }
     });

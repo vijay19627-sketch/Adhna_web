@@ -83,10 +83,26 @@ function Footer() {
   </footer>;
 }
 
+function FooterSubbar() {
+  return <div className="site-subfooter">
+    <div className="site-subfooter__inner">
+      <nav className="site-subfooter__policies" aria-label="Policies and information">
+        <span>Privacy Policy</span>
+        <span>Cookie Policy</span>
+        <span>Accessibility</span>
+        <span>Disclaimer</span>
+        <span>Security Policy</span>
+        <span>Terms of Use</span>
+        <span>Cookie Preferences</span>
+      </nav>
+      <p className="site-subfooter__copyright">© 2026 ADHNA GROUP PVT LTD. All Rights Reserved.</p>
+    </div>
+  </div>;
+}
+
 export default function SiteChrome() {
-  const [faqOpen, setFaqOpen] = useState(false);
   return <>
-    <div className="footer-faq-anchor"><FAQPanel open={faqOpen} onClose={setFaqOpen} /></div>
     <Footer />
+    <FooterSubbar />
   </>;
 }

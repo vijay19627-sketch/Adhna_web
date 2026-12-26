@@ -362,7 +362,7 @@
  .faq-trigger,.faq-panel { transition-duration:.01ms !important; }
 }
 /* Official ADHNA brand palette */
-.site-footer { color: #FFFFFF; background: #263B80; }
+.site-footer { color: #FFFFFF; background: #263B80; font-family: var(--font-sans); }
 .site-footer__brand { gap: 0; }
 .site-footer__brand img { width: clamp(160px, 18vw, 220px); height: auto; max-height: 72px; object-fit: contain; }
 .site-footer__explore h2, .site-footer__contact h2, .site-footer__contact svg { color: #527BDB; }
@@ -385,6 +385,16 @@
 .site-footer .site-footer__contact svg { color: #527BDB; }
 .site-footer .site-footer__link-columns a:hover,
 .site-footer .site-footer__contact > a:hover { color: #527BDB; }
+
+.site-subfooter { color: #fff; background: #263B80; border-top: 1px solid rgba(255,255,255,.18); font-family: var(--font-sans); }
+.site-subfooter__inner { display: flex; width: min(calc(100% - 2 * var(--page-gutter)), 1600px); min-height: 68px; align-items: center; justify-content: center; gap: 10px clamp(15px, 1.7vw, 30px); margin: 0 auto; }
+.site-subfooter__policies { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px clamp(15px, 1.7vw, 30px); }
+.site-subfooter__policies span, .site-subfooter__copyright { margin: 0; color: #fff; font-size: .8rem; line-height: 1.5; white-space: nowrap; }
+@media (max-width: 600px) {
+ .site-subfooter__inner { min-height: 0; flex-direction: column; gap: 12px; padding: 18px 0; }
+ .site-subfooter__policies { column-gap: 16px; }
+ .site-subfooter__policies span, .site-subfooter__copyright { font-size: .7rem; white-space: normal; text-align: center; }
+}
 
 main[data-page="about"] > section:not(.about),
 main[data-page="what-we-do"] > section:not(.solutions),

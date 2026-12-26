@@ -6,6 +6,7 @@
   place-items: center;
   pointer-events: none;
   background: #fff;
+  font-family: var(--font-sans);
   animation: logo-intro-leave 480ms 1.22s cubic-bezier(.4, 0, .2, 1) both;
 }
 

@@ -1,4 +1,13 @@
+import { useEffect, useState } from 'react';
 import './CorporateHome.css';
+
+const heroSlides = [
+  { src: '/assets/hero-software-code.jpg', alt: 'Close-up of software code representing web and software development' },
+  { src: '/assets/hero-embedded-systems.jpg', alt: 'Embedded systems prototype board with connected electronic components' },
+  { src: '/assets/hero-drone-assembly.jpg', alt: 'Close-up of drone cameras and electronic components representing aerospace technology development' },
+  { src: '/assets/hero-software-interface.jpg', alt: 'Modern software interface displayed on a computer screen' },
+  { src: '/assets/hero-electronics-hardware.jpg', alt: 'Close-up of electronic hardware and circuit components' },
+];
 
 const values = [
   { number: '01', title: 'Innovation', text: 'Stay curious, question familiar limits and look for better ways forward.' },
@@ -9,14 +18,49 @@ const values = [
   { number: '06', title: 'Continuous growth', text: 'Learn from each step, adapt with purpose and keep moving forward.' },
 ];
 
+const frequentlyAskedQuestions = [
+  {
+    question: 'What does ADHNA GROUP PVT LTD do?',
+    answer: 'ADHNA GROUP PVT LTD is a technology and innovation company in Tamil Nadu. We provide IT solutions and software development, aerospace and drone technology, agriculture technology and robotics, HR and recruitment services, campus partnerships, and hackathon and internship programs.',
+  },
+  {
+    question: 'Who does ADHNA GROUP work with?',
+    answer: 'We work with businesses that need software, AI, automation, aerospace, agriculture technology or talent; colleges and educational institutions on technology demonstrations, hackathons and campus recruitment; and students and professionals looking for internships and career opportunities.',
+  },
+  {
+    question: 'Where is ADHNA GROUP located?',
+    answer: 'We have two offices in Tamil Nadu: Opposite PRC Depot, Virudhunagar – 626001; and TIDEL Neo, near Puducherry, Villupuram.',
+  },
+  {
+    question: 'How do I contact ADHNA GROUP?',
+    answer: 'Call or WhatsApp +91 63828 73396, email info@adhna.com, or send an enquiry through our Contact page.',
+  },
+];
+
 export default function CorporateHome() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % heroSlides.length);
+    }, 6000);
+    return () => window.clearInterval(intervalId);
+  }, []);
+
   return (
     <main className="corporate-home">
       <section className="company-hero" aria-labelledby="company-hero-title">
-        <img className="company-hero__image" src="/assets/adhna-team-collaboration.jpg" alt="Colleagues sharing ideas around a table" fetchPriority="high" />
-        <video className="company-hero__video" autoPlay loop muted playsInline preload="metadata" poster="/assets/adhna-team-collaboration.jpg" aria-hidden="true">
-          <source src="https://videos.pexels.com/video-files/5726134/5726134-hd_1920_1080_30fps.mp4" type="video/mp4" />
-        </video>
+        <div className="company-hero__slides" aria-hidden="true">
+          {heroSlides.map((slide, index) => (
+            <img
+              className={`company-hero__image${activeSlide === index ? ' is-active' : ''}`}
+              src={slide.src}
+              alt={slide.alt}
+              key={slide.src}
+              fetchPriority={index === 0 ? 'high' : undefined}
+            />
+          ))}
+        </div>
         <div className="company-hero__shade" />
         <div className="company-hero__content">
           <p className="company-eyebrow"><span /> ADHNA GROUP PVT LTD</p>
@@ -38,7 +82,7 @@ export default function CorporateHome() {
           <p>By listening, learning and working with care, we aim to create opportunities that can serve people today and open new paths for generations to come.</p>
         </div>
         <figure className="company-philosophy__visual">
-          <img src="/assets/home-philosophy-team.jpg" alt="A team working together in a bright shared space" loading="lazy" decoding="async" />
+          <img src="/assets/image.png" alt="Indian software engineer working on code at a computer" loading="lazy" decoding="async" />
           <figcaption><span>01</span> Purpose gives possibility direction.</figcaption>
         </figure>
       </section>
@@ -73,7 +117,7 @@ export default function CorporateHome() {
 
       <section className="company-commitment" aria-labelledby="commitment-title">
         <figure className="company-commitment__visual">
-          <img src="/assets/home-commitment-engineering.jpg" alt="Colleagues listening and contributing during a working session" loading="lazy" decoding="async" />
+          <img src="/assets/home-vision-robotics.jpg" alt="Robotics technology in a modern engineering environment" loading="lazy" decoding="async" />
           <figcaption>Better outcomes begin with people working together.</figcaption>
         </figure>
         <div className="company-commitment__copy">
@@ -81,6 +125,22 @@ export default function CorporateHome() {
           <h2 id="commitment-title">Progress That Creates Possibilities.</h2>
           <p>We are committed to quality, responsible innovation and continuous improvement. Each step calls for care: in how we work with people, how we build trust and how we consider the outcomes that last.</p>
           <p>Our aim is to keep learning, strengthen relationships and help turn meaningful ideas into progress people can build on.</p>
+        </div>
+      </section>
+
+      <section className="company-faq" aria-labelledby="company-faq-title">
+        <div className="company-faq__intro">
+          <p className="company-eyebrow company-eyebrow--dark">Answers, made clear</p>
+          <h2 id="company-faq-title">Frequently Asked Questions</h2>
+          <p>Learn more about ADHNA GROUP, the people we work with and how to get in touch.</p>
+        </div>
+        <div className="company-faq__list">
+          {frequentlyAskedQuestions.map((faq) => (
+            <details className="company-faq__item" key={faq.question}>
+              <summary>{faq.question}<span aria-hidden="true">+</span></summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
         </div>
       </section>
 

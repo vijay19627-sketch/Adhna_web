@@ -89,18 +89,18 @@ function FAQPanel({ open, onClose }) {
 
 function Footer() {
   const exploreLinks = [
-    ['About', '#about'], ['IT Solutions', '#services'], ['Aerospace & Drones', '#aerospace'],
-    ['Agri-Tech & Robotics', '#agritech'], ['HR Solutions', '#hr-solutions'], ['Hackathons', '#hackathons'],
-    ['Campus', '#campus'], ['Projects', '#projects'], ['Careers', '#careers'], ['Contact', '#contact'],
+    ['About', '/who-we-are'], ['IT Solutions', '/what-we-do'], ['Aerospace & Drones', '/our-solutions#aerospace'],
+    ['Agri-Tech & Robotics', '/our-solutions#agritech'], ['HR Solutions', '/our-solutions#hr-solutions'], ['Hackathons', '/learning#hackathons'],
+    ['Campus', '/learning#campus'], ['Projects', '/projects'], ['Careers', '/careers'], ['Contact', '/contact'],
   ];
 
   return <footer className="site-footer">
     <div className="site-footer__inner">
       <section className="site-footer__company" aria-label="ADHNA GROUP PVT LTD">
-        <a className="site-footer__brand" href="#home" aria-label="ADHNA GROUP PVT LTD home">
+        <a className="site-footer__brand" href="/" aria-label="ADHNA GROUP PVT LTD home">
           <img src="/adhna-logo.png" alt="" />
         </a>
-        <p className="site-footer__description">Aerospace and drone technology, agriculture technology, robotics, IT solutions, HR solutions and innovation programs from Tamil Nadu, India.</p>
+        <p className="site-footer__description">ADHNA GROUP PVT LTD brings technology, engineering and human creativity together to create thoughtful progress.</p>
       </section>
 
       <nav className="site-footer__explore" aria-label="Explore ADHNA">
@@ -124,7 +124,7 @@ function Footer() {
   </footer>;
 }
 
-export default function SiteSections() {
+export default function SiteSections({ page = 'what-we-do' }) {
   const [submitted, setSubmitted] = useState(false);
   const [faqOpen, setFaqOpen] = useState(false);
   const [rotation, setRotation] = useState(0);
@@ -196,7 +196,7 @@ export default function SiteSections() {
   }
 
   return <>
-    <main>
+    <main data-page={page}>
       <section className="solutions section-wrap" id="services" aria-labelledby="solutions-title">
         <SectionHeading eyebrow="What we do" title="IT solutions, thoughtfully built." description="From a first idea to a more connected operation, we bring design and technology together around your needs." centered titleId="solutions-title" />
         <div className="solutions__stage" role="group" aria-label="IT solutions carousel" aria-roledescription="carousel" aria-live="off" tabIndex="0" onKeyDown={handleCarouselKeyDown} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} onPointerDown={(event) => { pauseForInteraction(); if (event.pointerType === 'touch') swipeStartRef.current = event.clientX; }} onPointerUp={handleSwipeEnd} onPointerCancel={() => { swipeStartRef.current = null; }}>
@@ -205,7 +205,7 @@ export default function SiteSections() {
             <div className="solution-card__image"><img src={unsplash(item.image, 700)} alt={item.alt} loading="lazy" decoding="async" /></div>
             <div className="solution-card__top"><span className="solution-card__icon"><Icon name={item.icon} /></span><span className="solution-card__number">{item.number}</span></div>
             <h3>{item.title}</h3><p>{item.text}</p>
-            <a href="#contact" tabIndex={index === solutionStep ? 0 : -1} aria-label={`Learn more about ${item.title}`}>Learn more <span aria-hidden="true">↗</span></a>
+            <a href="/contact" tabIndex={index === solutionStep ? 0 : -1} aria-label={`Learn more about ${item.title}`}>Learn more <span aria-hidden="true">↗</span></a>
           </article>)}
           </div></div>
           <div className="solutions__detail" key={solutionStep} aria-label={`${solutions[solutionStep].title}: ${solutions[solutionStep].text}`}>
@@ -224,24 +224,24 @@ export default function SiteSections() {
             <article><h3>Our vision</h3><p>To help shape a future where technology creates meaningful possibilities for people and organizations.</p></article>
             <article><h3>Our mission</h3><p>To turn ideas into thoughtful solutions through collaboration, curiosity and purposeful technology.</p></article>
           </div>
-          <a className="text-link" href="#contact">Get to know us <span aria-hidden="true">↗</span></a>
+          <a className="text-link" href="/contact">Get to know us <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
       <section className="domains" aria-label="Our areas of work">
         <div className="domains__inner">
           <div className="domains__intro"><p className="section-heading__eyebrow">Beyond the screen</p><h2>Technology reaches<br />everywhere.</h2><p>Exploring connected ideas across industries, communities and the future of work.</p></div>
-          <a className="domain-card" id="aerospace" href="#contact"><img className="domain-card__image" src={unsplash('photo-1524143986875-3b098d78b363', 800)} alt="Camera drone flying above coastal water" loading="lazy" decoding="async" /><span className="domain-card__index">01 / Emerging technology</span><span className="domain-card__icon" aria-hidden="true">✳</span><h3>Aerospace<br />& Drones</h3><span className="domain-card__link">Explore <b>↗</b></span></a>
-          <a className="domain-card" id="agritech" href="#contact"><img className="domain-card__detail" src={unsplash('photo-1606206873764-fd15e242df52', 400)} alt="Robotic arm in a technology laboratory" loading="lazy" decoding="async" /><img className="domain-card__image" src={unsplash('photo-1501409745824-a498b0899f82', 800)} alt="Aerial view of patterned agricultural fields" loading="lazy" decoding="async" /><span className="domain-card__index">02 / Intelligent systems</span><span className="domain-card__icon" aria-hidden="true">⌘</span><h3>Agri-Tech<br />& Robotics</h3><span className="domain-card__link">Explore <b>↗</b></span></a>
-          <a className="domain-card" id="hr-solutions" href="#contact"><img className="domain-card__image" src={unsplash('photo-1522071820081-009f0129c71c', 800)} alt="Colleagues collaborating in a professional meeting" loading="lazy" decoding="async" /><span className="domain-card__index">03 / People & potential</span><span className="domain-card__icon" aria-hidden="true">◌</span><h3>HR<br />Solutions</h3><span className="domain-card__link">Explore <b>↗</b></span></a>
+          <a className="domain-card" id="aerospace" href="/contact"><img className="domain-card__image" src={unsplash('photo-1524143986875-3b098d78b363', 800)} alt="Camera drone flying above coastal water" loading="lazy" decoding="async" /><span className="domain-card__index">01 / Emerging technology</span><span className="domain-card__icon" aria-hidden="true">✳</span><h3>Aerospace<br />& Drones</h3><span className="domain-card__link">Explore <b>↗</b></span></a>
+          <a className="domain-card" id="agritech" href="/contact"><img className="domain-card__detail" src={unsplash('photo-1606206873764-fd15e242df52', 400)} alt="Robotic arm in a technology laboratory" loading="lazy" decoding="async" /><img className="domain-card__image" src={unsplash('photo-1501409745824-a498b0899f82', 800)} alt="Aerial view of patterned agricultural fields" loading="lazy" decoding="async" /><span className="domain-card__index">02 / Intelligent systems</span><span className="domain-card__icon" aria-hidden="true">⌘</span><h3>Agri-Tech<br />& Robotics</h3><span className="domain-card__link">Explore <b>↗</b></span></a>
+          <a className="domain-card" id="hr-solutions" href="/contact"><img className="domain-card__image" src={unsplash('photo-1522071820081-009f0129c71c', 800)} alt="Colleagues collaborating in a professional meeting" loading="lazy" decoding="async" /><span className="domain-card__index">03 / People & potential</span><span className="domain-card__icon" aria-hidden="true">◌</span><h3>HR<br />Solutions</h3><span className="domain-card__link">Explore <b>↗</b></span></a>
         </div>
       </section>
 
       <section className="community section-wrap" id="campus">
         <div className="community__intro"><SectionHeading eyebrow="Ideas in action" title="A place to learn, build and connect." description="We believe curiosity grows when people come together to explore technology and turn ideas into something real." /></div>
         <div className="community__cards">
-          <article className="community-card" id="hackathons"><img className="community-card__image" src={unsplash('photo-1522071820081-009f0129c71c', 900)} alt="Students and teammates working through a coding challenge" loading="lazy" decoding="async" /><span className="community-card__symbol">{'{ }'}</span><div><p>Build together</p><h3>Hackathons</h3><p>Spaces for creative problem-solving, experimentation and collaborative making.</p><a href="#contact">Explore hackathons <span aria-hidden="true">↗</span></a></div></article>
-          <article className="community-card"><img className="community-card__image" src={unsplash('photo-1618477388954-7852f32655ec', 900)} alt="Learner practicing coding at a laptop" loading="lazy" decoding="async" /><span className="community-card__symbol">◎</span><div><p>Grow together</p><h3>Campus & learning</h3><p>Learning experiences that help students engage with technology and new ideas.</p><a href="#contact">Explore campus initiatives <span aria-hidden="true">↗</span></a></div></article>
+          <article className="community-card" id="hackathons"><img className="community-card__image" src={unsplash('photo-1522071820081-009f0129c71c', 900)} alt="Students and teammates working through a coding challenge" loading="lazy" decoding="async" /><span className="community-card__symbol">{'{ }'}</span><div><p>Build together</p><h3>Hackathons</h3><p>Spaces for creative problem-solving, experimentation and collaborative making.</p><a href="/contact">Explore hackathons <span aria-hidden="true">↗</span></a></div></article>
+          <article className="community-card"><img className="community-card__image" src={unsplash('photo-1618477388954-7852f32655ec', 900)} alt="Learner practicing coding at a laptop" loading="lazy" decoding="async" /><span className="community-card__symbol">◎</span><div><p>Grow together</p><h3>Campus & learning</h3><p>Learning experiences that help students engage with technology and new ideas.</p><a href="/contact">Explore campus initiatives <span aria-hidden="true">↗</span></a></div></article>
         </div>
       </section>
 
@@ -255,7 +255,7 @@ export default function SiteSections() {
         </div>
       </section>
 
-      <section className="careers" id="careers"><div className="careers__inner"><div><p className="section-heading__eyebrow">Careers at ADHNA</p><h2>Make room for what&apos;s next.</h2><p>Bring your curiosity, perspective and ideas to a team exploring what technology can do.</p></div><a href="#contact">Join our team <span aria-hidden="true">↗</span></a></div></section>
+      <section className="careers" id="careers"><div className="careers__inner"><div><p className="section-heading__eyebrow">Careers at ADHNA</p><h2>Make room for what&apos;s next.</h2><p>Bring your curiosity, perspective and ideas to a team exploring what technology can do.</p></div><a href="/contact">Join our team <span aria-hidden="true">↗</span></a></div></section>
 
       <section className="contact section-wrap" id="contact">
         <div className="contact__intro"><SectionHeading eyebrow="Contact" title="Let’s start a conversation." description="Tell us a little about what you have in mind. We’d be glad to hear from you." /><p className="contact__address">ADHNA GROUP PVT LTD<br /><span>Technology, ideas and possibility.</span></p></div>

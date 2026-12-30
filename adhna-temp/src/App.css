@@ -28,30 +28,9 @@ body {
   transform: translateY(0);
 }
 
-[data-reveal] .company-philosophy__visual img,
-[data-reveal] .company-vision__image,
-[data-reveal] .company-commitment__visual img {
-  clip-path: inset(0 0 8% 0);
-  transform: scale(1.025);
-  transition: clip-path 850ms cubic-bezier(.2,.7,.2,1), transform 1000ms cubic-bezier(.2,.7,.2,1);
-}
-[data-revealed] .company-philosophy__visual img,
-[data-revealed] .company-vision__image,
-[data-revealed] .company-commitment__visual img {
-  clip-path: inset(0);
-  transform: scale(1);
-}
-
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {
     opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  [data-reveal] .company-philosophy__visual img,
-  [data-reveal] .company-vision__image,
-  [data-reveal] .company-commitment__visual img {
-    clip-path: none;
     transform: none;
     transition: none;
   }

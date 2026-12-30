@@ -61,13 +61,14 @@ function App() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return undefined;
 
     const revealElements = document.querySelectorAll(
-      'main > section, .solution-card, .about__visual, .about__copy, .domain-card, .community-card, .project-card, .careers__inner, .contact-form, .site-footer__inner, .company-value, .company-faq__item, .company-philosophy__copy, .company-vision__content, .company-values__intro, .company-commitment__copy, .company-faq__intro, .company-close > *'
+      'main > section, .solution-card, .about__visual, .about__copy, .domain-card, .community-card, .project-card, .careers__inner, .contact-form, .site-footer__inner, .company-value, .company-faq__item, .company-philosophy__copy, .company-vision__content, .company-values__intro, .company-commitment__copy, .company-faq__intro, .company-close > *, .company-hero__scroll, .company-philosophy__copy > p:not(.company-eyebrow), .company-vision__content > p:not(.company-eyebrow), .company-commitment__copy > p:not(.company-eyebrow), .company-values__intro > p:last-child, .company-faq__intro > p:last-child'
     );
 
     revealElements.forEach((element, index) => {
       element.setAttribute('data-reveal', '');
-      if (element.matches('.solution-card, .domain-card, .community-card, .project-card, .company-value, .company-faq__item, .company-philosophy__copy, .company-vision__content, .company-values__intro, .company-commitment__copy, .company-faq__intro, .company-close > *')) {
-        element.style.setProperty('--reveal-delay', `${(index % 3) * 60}ms`);
+      if (element.matches('.solution-card, .domain-card, .community-card, .project-card, .company-value, .company-faq__item, .company-close > *')) {
+        const siblingIndex = Array.from(element.parentElement.children).indexOf(element);
+        element.style.setProperty('--reveal-delay', `${Math.min(siblingIndex, 5) * 75}ms`);
       }
     });
 

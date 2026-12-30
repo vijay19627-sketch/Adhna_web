@@ -78,9 +78,36 @@
 .company-button--blue { color: white; background: var(--navy); }
 .company-button--blue:hover { color: white; background: var(--blue); }
 @keyframes editorial-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-.company-hero__content { animation: editorial-rise 720ms cubic-bezier(.2,.7,.2,1) both; }
-.corporate-home [data-revealed] .company-eyebrow { animation: editorial-rise 500ms cubic-bezier(.2,.7,.2,1) 70ms both; }
-.corporate-home [data-revealed] h2 { animation: editorial-rise 650ms cubic-bezier(.2,.7,.2,1) 120ms both; }
+.company-hero__content { animation: editorial-rise 760ms cubic-bezier(.2,.7,.2,1) both; }
+.company-hero__content .company-eyebrow { animation: editorial-rise 560ms cubic-bezier(.2,.7,.2,1) 80ms both; }
+.company-hero h1 { animation: editorial-rise 760ms cubic-bezier(.2,.7,.2,1) 150ms both; }
+.company-hero__lead { animation: editorial-rise 680ms cubic-bezier(.2,.7,.2,1) 260ms both; }
+.company-hero__actions { animation: editorial-rise 680ms cubic-bezier(.2,.7,.2,1) 340ms both; }
+.corporate-home [data-revealed] > .company-eyebrow,
+.corporate-home [data-revealed] > h2 { animation: editorial-rise 620ms cubic-bezier(.2,.7,.2,1) 100ms both; }
+.corporate-home [data-revealed].company-value,
+.corporate-home [data-revealed].company-faq__item { transition-delay: var(--reveal-delay, 0ms); }
+.company-value { transition: border-color 260ms ease, transform 520ms cubic-bezier(.2,.7,.2,1); }
+.company-value:hover { border-color: var(--blue); transform: translateY(-3px); }
+.company-value h3 { transition: color 220ms ease; }
+.company-value:hover h3 { color: var(--navy); }
+.company-faq__item summary { transition: color 220ms ease; }
+.company-faq__item summary:hover { color: var(--navy); }
+.company-button { transition-duration: 240ms; }
+
+@keyframes image-drift {
+  from { transform: scale(1.045) translateY(-1%); }
+  to { transform: scale(1.045) translateY(1%); }
+}
+@supports (animation-timeline: view()) {
+  .company-philosophy__visual img,
+  .company-vision__image,
+  .company-commitment__visual img {
+    animation: image-drift linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+}
 @media (max-width: 900px) {
   .company-hero { min-height: min(660px, calc(100svh - 72px)); }
   .company-philosophy { min-height: 0; grid-template-columns: 1fr 1fr; gap: 38px; padding: 86px 0; }
@@ -128,9 +155,13 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .company-hero__content,
-  .corporate-home [data-revealed] .company-eyebrow,
-  .corporate-home [data-revealed] h2 { animation: none !important; }
+  .company-hero__content .company-eyebrow,
+  .company-hero h1,
+  .company-hero__lead,
+  .company-hero__actions,
+  .corporate-home [data-revealed] > .company-eyebrow,
+  .corporate-home [data-revealed] > h2 { animation: none !important; }
   .company-hero__video { display: none; }
-  .corporate-home *, .corporate-home *::before, .corporate-home *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  .corporate-home *, .corporate-home *::before, .corporate-home *::after { scroll-behavior: auto !important; animation: none !important; transition-duration: .01ms !important; }
 }
 

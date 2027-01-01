@@ -2,9 +2,21 @@ import { useEffect, useState } from 'react';
 import './LogoIntro.css';
 
 export default function LogoIntro() {
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(() => {
+    try {
+      return window.sessionStorage.getItem('adhna-logo-intro-played') !== '1';
+    } catch {
+      return true;
+    }
+  });
 
   useEffect(() => {
+    if (!visible) return undefined;
+    try {
+      window.sessionStorage.setItem('adhna-logo-intro-played', '1');
+    } catch {
+      // The intro still completes normally when browser storage is unavailable.
+    }
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) {
       setVisible(false);
@@ -13,7 +25,7 @@ export default function LogoIntro() {
 
     const timeoutId = window.setTimeout(() => setVisible(false), 1750);
     return () => window.clearTimeout(timeoutId);
-  }, []);
+  }, [visible]);
 
   if (!visible) return null;
 

@@ -5,6 +5,8 @@ import CorporateHome from "./components/CorporateHome";
 import SiteChrome from "./components/SiteChrome";
 import SiteSections from "./components/SiteSections";
 import LogoIntro from "./components/LogoIntro";
+import AboutPage from "./components/AboutPage";
+import WhatWeDoPage from "./components/WhatWeDoPage";
 
 const pageRoutes = {
   '/who-we-are': 'about',
@@ -43,6 +45,21 @@ function App() {
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
+
+  useEffect(() => {
+    const handleInternalNavigation = (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const anchor = event.target.closest?.('a[href]');
+      if (!anchor || anchor.hasAttribute('download') || (anchor.target && anchor.target !== '_self')) return;
+      const nextUrl = new URL(anchor.href, window.location.href);
+      if (nextUrl.origin !== window.location.origin) return;
+      event.preventDefault();
+      navigate(`${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`);
+    };
+
+    document.addEventListener('click', handleInternalNavigation);
+    return () => document.removeEventListener('click', handleInternalNavigation);
+  }, [navigate]);
 
   useEffect(() => {
     const hash = new URL(currentLocation.href, window.location.origin).hash;
@@ -88,8 +105,8 @@ function App() {
   return (
     <>
       <Navbar onNavigate={navigate} />
-      {isHome ? <CorporateHome /> : <SiteSections page={pageRoutes[currentPath]} />}
-      {isHome && <SiteChrome />}
+      {isHome ? <CorporateHome /> : currentPath === '/who-we-are' ? <AboutPage /> : currentPath === '/what-we-do' ? <WhatWeDoPage /> : <SiteSections page={pageRoutes[currentPath]} />}
+      {(isHome || currentPath === '/who-we-are' || currentPath === '/what-we-do') && <SiteChrome />}
       <LogoIntro />
     </>
   );

@@ -3,10 +3,10 @@ import './CorporateHome.css';
 
 const heroSlides = [
   { src: '/assets/hero-software-code.jpg', alt: 'Close-up of software code representing web and software development' },
-  { src: '/assets/hero-embedded-systems.jpg', alt: 'Embedded systems prototype board with connected electronic components' },
-  { src: '/assets/hero-drone-assembly.jpg', alt: 'Close-up of drone cameras and electronic components representing aerospace technology development' },
-  { src: '/assets/hero-software-interface.jpg', alt: 'Modern software interface displayed on a computer screen' },
-  { src: '/assets/hero-electronics-hardware.jpg', alt: 'Close-up of electronic hardware and circuit components' },
+  { src: '/assets/hero-embedded-systems.jpg', alt: 'Embedded systems prototype board with connected electronic components', mirrored: true },
+  { src: '/assets/hero-drone-assembly.jpg', alt: 'Close-up of drone cameras and electronic components representing aerospace technology development', mirrored: true },
+  { src: '/assets/hero-software-interface.jpg', alt: 'Laptop displaying software code in a dark development workspace' },
+  { src: '/assets/hero-electronics-hardware.jpg', alt: 'Close-up of a circuit board and electronic components', mirrored: true },
 ];
 
 const values = [
@@ -53,7 +53,7 @@ export default function CorporateHome() {
         <div className="company-hero__slides" aria-hidden="true">
           {heroSlides.map((slide, index) => (
             <img
-              className={`company-hero__image${activeSlide === index ? ' is-active' : ''}`}
+              className={`company-hero__image${activeSlide === index ? ' is-active' : ''}${slide.mirrored ? ' company-hero__image--mirrored' : ''}`}
               src={slide.src}
               alt={slide.alt}
               key={slide.src}
